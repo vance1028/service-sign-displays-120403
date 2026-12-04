@@ -1,0 +1,184 @@
+{
+  "panels": [
+    {
+      "id": "D1",
+      "width": 122,
+      "height": 34,
+      "mode": "full",
+      "fontGroup": "old",
+      "blackoutMs": 850
+    },
+    {
+      "id": "D2",
+      "width": 96,
+      "height": 34,
+      "mode": "tile",
+      "fontGroup": "color",
+      "ghostLimit": 3,
+      "blackoutMs": 1200
+    },
+    {
+      "id": "D3",
+      "width": 108,
+      "height": 18,
+      "mode": "full",
+      "fontGroup": "color",
+      "blackoutMs": 480,
+      "mobile": true
+    }
+  ],
+  "lanes": [
+    {
+      "id": "N",
+      "panels": [
+        "D1",
+        "D2"
+      ]
+    },
+    {
+      "id": "S",
+      "panels": [
+        "D2",
+        "D1"
+      ],
+      "near": "D2"
+    }
+  ],
+  "glyphGroups": {
+    "old": "EN DESK CABIN 0123456789 号台办理",
+    "color": "EN OPEN DESK CABIN 0123456789 号台办理فتح مغلقرقمبا"
+  },
+  "programs": [
+    {
+      "id": "A1",
+      "rev": 4,
+      "effective": [
+        0,
+        3000
+      ],
+      "clauses": [
+        {
+          "id": "desk",
+          "text": {
+            "zh": "12号台",
+            "en": "DESK 12",
+            "ar": "رقم 12"
+          }
+        },
+        {
+          "id": "service",
+          "text": {
+            "zh": "办理",
+            "en": "OPEN",
+            "ar": "فتح"
+          },
+          "short": {
+            "en": "EN"
+          }
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "rev": 5,
+      "effective": [
+        1490,
+        5000
+      ],
+      "clauses": [
+        {
+          "id": "desk",
+          "text": {
+            "zh": "24号台",
+            "en": "DESK 24",
+            "ar": "رقم 24"
+          }
+        },
+        {
+          "id": "service",
+          "text": {
+            "zh": "办理",
+            "en": "OPEN",
+            "ar": "فتح"
+          },
+          "short": {
+            "en": "EN"
+          }
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "panel": "D1",
+      "boot": "b5",
+      "at": 1180,
+      "state": "full-visible",
+      "program": "A1",
+      "rev": 4
+    },
+    {
+      "panel": "D1",
+      "boot": "b5",
+      "at": 1410,
+      "state": "power-off"
+    },
+    {
+      "panel": "D2",
+      "boot": "n7",
+      "at": 1370,
+      "state": "regional-shown",
+      "program": "A1",
+      "rev": 4,
+      "partialCount": 3,
+      "area": [
+        0,
+        0,
+        72,
+        15
+      ]
+    },
+    {
+      "panel": "D1",
+      "at": 1480,
+      "state": "cover-request"
+    },
+    {
+      "panel": "D1",
+      "at": 1720,
+      "state": "covered"
+    }
+  ],
+  "authoring": [
+    {
+      "program": "A1",
+      "revision": 5,
+      "languages": [
+        "zh",
+        "ar"
+      ],
+      "baseDir": {
+        "zh": "ltr",
+        "ar": "rtl"
+      },
+      "number": "24",
+      "minVisible": [
+        "desk",
+        "service"
+      ],
+      "validAfter": 1490,
+      "latest": 3200
+    }
+  ],
+  "staffWindows": [
+    {
+      "id": "stand-A",
+      "region": "S",
+      "panel": "D3",
+      "available": [
+        1580,
+        2820
+      ]
+    }
+  ]
+}
